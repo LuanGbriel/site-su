@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para Suane - Um Pedido Especial</title>
+</head>
+<body style="background-color: #fff5f5; color: #4a4a4a; font-family: 'Georgia', serif; line-height: 1.6; margin: 0; padding: 40px 20px; display: flex; justify-content: center; position: relative;">
+
+    <article style="max-width: 600px; background-color: white; padding: 40px; border-radius: 20px; box-shadow: 0 10px 30px rgba(0,0,0,0.05); border: 1px solid #ffe0e0; margin-bottom: 100px;">
+        
+        <header style="text-align: center; margin-bottom: 30px;">
+            <h1 style="color: #d63384; font-size: 2rem; margin-bottom: 10px;">Uma cacheada: a minha menina</h1>
+            <p style="font-style: italic; color: #888;">Por Luan Gabriel da Rosa</p>
+        </header>
+
+        <section style="margin-bottom: 30px;">
+            <p style="font-size: 1.1rem; text-align: center; font-weight: bold; color: #c2185b;">
+                Amor à primeira vista, sem te ver;<br>
+                Amo seu beijo, sem te beijar;<br>
+                Amo sua companhia, sem te ter por perto;<br>
+                Amo sua voz, mesmo ouvindo apenas por áudio;<br>
+                Amo minha vida... ou melhor, a minha vida é você.
+            </p>
+        </section>
+
+        <hr style="border: 0; border-top: 1px solid #ffd1d1; margin: 30px 0;">
+
+        <section>
+            <p><strong>13 de março de 2026.</strong> Uma sexta-feira que parecia triste, vazia e sem propósito... até que decidi entrar naquele aplicativo apenas para passar o tempo. Foi ali, deslizando aleatoriamente pelos perfis, que encontrei você.</p>
+
+            <p>Algo imediatamente me chamou a atenção: primeiro, o seu <strong>cabelo</strong>, pelo qual sou apaixonado; depois, o seu <strong>olhar</strong>, que me prendeu de um jeito que não soube explicar. No início, hesitei. Achei você bonita demais para mim e segui em frente. Mas algo me mandou voltar. Subi quase 50 perfis apenas para te reencontrar.</p>
+
+            <p>Ali, tomei a atitude de te mandar uma mensagem, arriscando levar o maior "fora" da minha vida ou dar início à melhor parte dela.</p>
+
+            <p>E aqui estamos. Eu, um garoto desengonçado, nerd e simples, mas totalmente disposto a te dedicar cada segundo e cada momento. Alguém disposto a mudar, a enfrentar sol e chuva para te dar uma vida boa e ser 100% dedicado a você.</p>
+        </section>
+
+        <section style="background-color: #fff0f0; padding: 20px; border-radius: 15px; margin: 25px 0;">
+            <h2 style="color: #d63384; font-size: 1.3rem;">Mas... por quê?</h2>
+            <p style="margin-bottom: 5px;"><em>Por que tudo tão rápido?</em></p>
+            <p style="margin-top: 0; margin-bottom: 5px;"><em>Por que tudo tão do nada?</em></p>
+            <p style="margin-top: 0;"><em>Por que você?</em></p>
+            
+            <p style="font-weight: bold; margin-top: 15px;">A resposta é simples: era para ser.</p>
+        </section>
+
+        <section>
+            <p>Deus te colocou no meu caminho em um dos momentos mais difíceis da minha vida, e em poucos dias tudo ganhou cor. Voltei a sentir sentido em viver, em crescer e em sonhar. Com você, a vida fica leve. Seu jeito engraçado e autêntico me diverte até nos sonhos.</p>
+
+            <p>Foi naquele sábado, em que conversamos até as sete da manhã, que eu percebi que era você. Nossas "idiotices" combinavam, assim como nossos sonhos, gostos, desejos e personalidades.</p>
+            
+            <p>Em tão pouco tempo, aprendi o que é realmente ser amado; recebi em dias o que não recebi em anos. Percebi em horas que não deveria apenas encerrar a conversa, mas dar continuidade ao que estávamos construindo.</p>
+        </section>
+
+        <footer style="margin-top: 40px; text-align: center; border-top: 2px solid #d63384; padding-top: 30px;">
+            <p style="font-size: 1.2rem; color: #2c3e50;">
+                <strong>Suane de Carvalho Nunes</strong>, eu, <strong>Luan Gabriel da Rosa</strong>, peço a sua mão em namoro agora.
+            </p>
+            <p style="font-size: 1.1rem; color: #d63384; font-weight: bold;">
+                Quero selar um compromisso com você para o resto da vida, a partir deste instante.
+            </p>
+            
+            <div style="margin-top: 20px; font-size: 2rem;">❤️</div>
+        </footer>
+
+    </article>
+
+    <button id="btnMusica" style="
+        position: fixed;
+        bottom: 30px;
+        right: 30px;
+        background-color: #d63384;
+        color: white;
+        border: none;
+        border-radius: 50px;
+        padding: 10px 20px;
+        font-family: 'Georgia', serif;
+        cursor: pointer;
+        box-shadow: 0 4px 15px rgba(214, 51, 132, 0.3);
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 0.9rem;
+        transition: 0.3s;
+        z-index: 1000;">
+        <span id="icone">♫</span> <span id="textoBotão">Tocar música</span>
+    </button>
+
+    <audio id="musicaFundo" loop>
+        <source src="audio/musica.MP3" type="audio/mpeg">
+    </audio>
+
+    <script>
+        const audio = document.getElementById('musicaFundo');
+        const btn = document.getElementById('btnMusica');
+        const icone = document.getElementById('icone');
+        const texto = document.getElementById('textoBotão');
+        
+        // Volume baixo (5%)
+        audio.volume = 0.05;
+
+        btn.addEventListener('click', () => {
+            if (audio.paused) {
+                audio.play();
+                btn.style.backgroundColor = "#c2185b";
+                texto.innerText = "Pausar música";
+                icone.innerText = "⏸";
+            } else {
+                audio.pause();
+                btn.style.backgroundColor = "#d63384";
+                texto.innerText = "Tocar música";
+                icone.innerText = "♫";
+            }
+        });
+    </script>
+</body>
+</html>

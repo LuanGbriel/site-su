@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login de Segurança</title>
+</head>
+<body style="background-color: white; color: black; font-family: sans-serif; display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 100vh; margin: 0; padding: 20px;">
+
+    <div style="width: 100%; max-width: 400px; border: 1px solid #ccc; padding: 20px; border-radius: 10px; box-shadow: 0 4px 8px rgba(0,0,0,0.1);">
+        <h2 style="text-align: center; margin-bottom: 20px;">Verificação de Acesso</h2>
+
+        <div style="margin-bottom: 15px;">
+            <label style="display: block; font-weight: bold;">QUAL SEU NOME COMPLETO:</label>
+            <input type="text" id="nome" style="width: 100%; padding: 8px; margin-top: 5px; border: 1px solid #000; box-sizing: border-box;">
+        </div>
+
+        <div style="margin-bottom: 15px;">
+            <label style="display: block; font-weight: bold;">QUAL SUA DATA DE NASCIMENTO:</label>
+            <input type="text" id="nascimento" placeholder="00/00/0000" style="width: 100%; padding: 8px; margin-top: 5px; border: 1px solid #000; box-sizing: border-box;">
+        </div>
+
+        <div style="margin-bottom: 15px;">
+            <label style="display: block; font-weight: bold;">NOME DO AMOR DA SUA VIDA:</label>
+            <input type="text" id="amor" style="width: 100%; padding: 8px; margin-top: 5px; border: 1px solid #000; box-sizing: border-box;">
+        </div>
+
+        <div style="margin-bottom: 15px;">
+            <label style="display: block; font-weight: bold;">DATA QUE VOCÊS SE CONHECERAM:</label>
+            <input type="text" id="conheceram" placeholder="00/00/0000" style="width: 100%; padding: 8px; margin-top: 5px; border: 1px solid #000; box-sizing: border-box;">
+        </div>
+
+        <div style="margin-bottom: 15px;">
+            <label style="display: block; font-weight: bold;">MAIOR SONHO DE LUAN:</label>
+            <input type="text" id="sonho" style="width: 100%; padding: 8px; margin-top: 5px; border: 1px solid #000; box-sizing: border-box;">
+        </div>
+
+        <p id="mensagem" style="color: red; font-weight: bold; text-align: center; height: 20px;"></p>
+
+        <button onclick="verificarLogin()" style="width: 100%; background-color: #28a745; color: white; border: none; padding: 12px; font-weight: bold; cursor: pointer; border-radius: 5px; font-size: 1rem;">
+            ENTRAR
+        </button>
+    </div>
+
+    <script>
+        function verificarLogin() {
+            const nome = document.getElementById('nome').value.toUpperCase().trim();
+            const nascimento = document.getElementById('nascimento').value.trim();
+            const amor = document.getElementById('amor').value.toUpperCase().trim();
+            const conheceram = document.getElementById('conheceram').value.trim();
+            const sonho = document.getElementById('sonho').value.toUpperCase().trim();
+            const msgBox = document.getElementById('mensagem');
+
+            const rNome = "SUANE DE CARVALHO NUNES";
+            const rNascimento = "09/05/2008";
+            const rAmor = "LUAN GABRIEL DA ROSA";
+            const rConheceram = "13/03/2026";
+            const rSonho = "CASAR COM A SUANE";
+
+            if (nome === rNome && nascimento === rNascimento && amor === rAmor && conheceram === rConheceram && sonho === rSonho) {
+                // REDIRECIONAMENTO AQUI:
+                window.location.href = "declaracao.html";
+            } else {
+                msgBox.innerText = "resposta errada, tente novamente.";
+            }
+        }
+    </script>
+</body>
+</html>
